@@ -2139,6 +2139,18 @@ body {
   color: #57371a;
 }
 
+.badge-source-brew {
+  background: rgba(214, 214, 214, 0.15);
+  border: 1px solid rgba(201, 201, 201, 0.4);
+  color: #e2e2e2;
+}
+
+.theme-parchment .badge-source-brew {
+  background: rgba(226, 226, 226, 0.15);
+  border-color: #b8b8b8;
+  color: #808080;
+}
+
 .badge-exclusiva {
   background: rgba(255, 77, 77, 0.15);
   border: 1px solid rgba(255, 77, 77, 0.45);

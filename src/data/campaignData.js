@@ -44,6 +44,7 @@ import fullgor_38 from './fullgor-dos-deuses/38.txt?raw';
 import fullgor_39_5 from './fullgor-dos-deuses/39-5.txt?raw';
 import fullgor_39 from './fullgor-dos-deuses/39.txt?raw';
 import fullgor_40 from './fullgor-dos-deuses/40.txt?raw';
+import fullgor_41 from './fullgor-dos-deuses/41.txt?raw';
 
 import mapDeheon from './map/deheon.jpg';
 import mapBase from './map/base.png';
@@ -470,6 +471,12 @@ export const campaignData = {
           title: '40. Nova Vida',
           date: '26/11/2026',
           logText: fullgor_40
+        },
+        {
+          id: 'sessao-41',
+          title: '41. Festival',
+          date: '04/12/2026',
+          logText: fullgor_41
         },
       ]
     }

@@ -3079,6 +3079,215 @@ export const distincoes = [
       }
     ]
   },
+  {
+    id: 'dancarino-poeira',
+    name: 'Dançarino da Poeira',
+    source: 'brew',
+    exclusiva: true,
+    admissao: 'O candidato deve encontrar uma roda da poeira em algum bar, terreiro, comunidade, etc. Deve conversar e se tornar amigo dos participantes, o que geralmente leva alguns meses de convívio. Para ser introduzido, o personagem deve se mostrar um bom dançarino, geralmente atestado por sua capacidade acrobática. Chegará o dia do seu "batismo", uma roda especial onde o candidato terá que "lutar" contra todos os outros membros da roda, um a um. Não é uma luta real, e o candidato pode falhar algumas vezes, exceto na primeira luta ou na última, contra o mestre, caso contrário será ridicularizado e precisará pagar uma rodada de bebidas para os participantes, mas pode tentar novamente quando houver outra roda.',
+    marca: {
+      name: 'Exercício da Alma',
+      desc: 'Quando passa em um teste de acrobacia ou atuação, recebe +2 na CD da sua próxima habilidade na cena..'
+    },
+    poderes: [
+      {
+        name: 'Ginga Ritmada',
+        req: 'Treinado em atuação, acrobacia e luta',
+        desc: 'Quando faz um teste de Acrobacia, Atuação ou de Luta (apenas em ataques desarmados), você pode substituir a perícia exigida por uma das outras duas. Porém, você não pode mais usar a mesma perícia duas vezes seguidas.'
+      },
+      {
+        name: 'Força no Gogó',
+        req: 'Um poder de música, Ginga Ritmada',
+        desc: 'Você não precisa empunhar um instrumento musical para usar poderes de Música. Se empunhar um mesmo assim, sempre que usar uma música recebe 1 PM temporário até o fim da cena. Você pode receber um máximo de PM temporários dessa forma por cena igual ao número de poderes da distinção.'
+      },
+      {
+        name: 'Jogar na Roda',
+        req: 'Ginga Ritmada',
+        desc: 'Você pode gastar uma ação de movimento e 2 PM para designar uma área de raio 9m que inclua você como sua Roda de Jogo. Uma vez por turno, quando faz um teste usando a Ginga Ritmada, você ou um aliado dentro da Roda pode se mover 1,5m para cada 10 pontos no resultado do teste (mesmo se falhar!).'
+      },
+      {
+        name: 'Comprar Jogo',
+        req: 'Jogar na Roda',
+        desc: 'Você pode gastar 2 PM para chamar ao Jogo um oponente dentro da sua Roda. Até fim da cena, enquanto você estiver na Roda ou até chamar outro oponente, ele sofre -2 em jogadas de ataque, rolagens de dano e na CD de habilidades contra qualquer alvo fora da roda.'
+      },
+      {
+        name: 'Palco Marcial ',
+        req: 'Jogar na Roda, Torcida',
+        desc: 'Quando usa Jogar na Roda, você inicia um coro musical. Um aliado dentro da Roda que use uma ação de movimento a cada turno para se juntar ao coro conta como ter a torcida ao seu favor. Se já a tiver por outro meio, os bônus no poder Torcida são dobrados.'
+      }
+    ]
+  },
+  {
+    id: 'artista-friagem',
+    name: 'Artista da Friagem',
+    source: 'brew',
+    exclusiva: false,
+    admissao: 'O candidato deve ter ouvido a respeito da lenda do dominador do frio. Para seguir os passos, ele precisa encontra um lugar de frio extremo e permanente, e comungar com a energia elemental sem qualquer proteção contra frio. Lá ele deve criar objetos usando apenas gelo e neve antes de ser petrificado para sempre no gelo. Se sobreviver, terá despertado os poderes dentro de si.',
+    marca: {
+      name: 'Núcleo Gelado',
+      desc: 'Você recebe redução de frio 10, e essa RD aumenta em 5 para cada poder desta distinção. Você também recebe vulnerabilidade a fogo. Se puder lançar magias, você pode substituir Constituição pelo seu atributo chave nos poderes dessa distinção.'
+    },
+    detalhes: {
+      titulo: 'Construtos de Gelo',
+      conteudo: 'Os poderes desta distinção criam Construtos de Gelo. Eles são cópias feitas de gelo de itens ou outras estruturas. Construtos têm Defesa 20 e 10 PV e desaparecem se forem destruídos ou no fim da cena em que foram criados.',
+      arsenal: []
+    },
+    poderes: [
+      {
+        name: 'Criações de Gelo',
+        req: 'Treinado em Fortitude e Ofício (qualquer)',
+        desc: 'Você pode gastar 1 PM e uma ação de movimento para criar um item mundano qualquer, exceto consumíveis ou munição como um Construto de Gelo. Quando cria uma arma, armadura, escudo ou esotérico dessa forma, o item criado pode aparecer vestido ou empunhado por você ou por um aliado no alcance. Se você possuir cinco poderes dessa distinção, os itens criados possuem o encanto Congelante, Gélido ou Glacial de acordo com o tipo.'
+      },
+      {
+        name: 'Geada Criativa',
+        req: 'Criações de Gelo',
+        desc: `Quando usa Criações de Gelo, você pode gastar uma ação completa para criar um número de objetos igual até o dobro de poderes dessa distinção, gastando 1 PM por Construto. Além disso, você também pode criar os seguintes Construtos: • BARREIRA: Uma muralha de gelo de 3m de altura, 1,5m de largura e 3m de comprimento. A muralha tem Defesa 20 e 10 PV e criaturas que ataquem a muralha ou escalem por ela sofrem 2d6+2 de dano de frio.
+• ESTACA: Um espigão de gelo se forma rapidamente na direção de uma criatura. O alvo sofre 2d6+2 pontos de dano de frio ou metade se passar em um teste de Reflexos (CD Con). Se o mesmo alvo for atingido por várias estacas ao mesmo tempo, some o dano de todas e ele faz um único teste de resistência. Depois, as estacas desaparecem.
+• PISTA: O chão em uma área quadrada de lado 3m fica escorregadio. Criaturas na área ficam lentas e precisam passar em um teste de Acrobacia (CD Con) ao se moverem ou ficam caídas.
+
+Você pode ter outros usos e formas criativas para Construtos de Gelo até de tamanho grande, de acordo com o mestre.`
+      },
+      {
+        name: 'Simulacro Espelhado',
+        req: 'Criações de Gelo',
+        desc: 'Você pode gastar uma ação completa e 3 PM para criar uma cópia sua feita de gelo em alcance curto com duração sustentada. A cópia tem todas as suas características (exceto Defesa, PV e PM), itens e habilidades, mas só pode realizar uma ação padrão ou de movimento por turno e usa os seus PM. Por último, a cópia e tudo que carrega contam como um único Construto.'
+      },
+      {
+        name: 'Escape Clonado',
+        req: 'Criações de Gelo',
+        desc: 'Uma vez por turno, quando você for alvo de um ataque ou efeito em área (como uma magia), você pode gastar uma reação e 3 PM para trocar de lugar com um construto de gelo em alcance curto. O construto se torna o novo alvo do ataque e se você sair da área do efeito, você o evita.'
+      },
+      {
+        name: 'Estase Criogênica',
+        req: 'Criações de Gelo',
+        desc: 'Você pode gastar uma ação completa e 5 PM para prender em um bloco de gelo uma criatura adjacente a você ou a um Construto de Gelo. O alvo deve passar em um teste de Fortitude (CD Con) ou ficará petrificado pela cena. A cada turno dele e sempre que sofrer dano, o alvo tem direito a um novo teste para se libertar. Se passar no teste, o alvo ainda fica lento pela cena e imune a essa habilidade até o próximo descanso.'
+      }
+    ]
+  },
+  {
+    id: 'cientista-combate',
+    name: 'Cientista de Combate',
+    source: 'brew',
+    exclusiva: true,
+    admissao: 'O candidato precisa encontrar um discípulo de Thorin Spark, e convencê-lo a treiná-lo como um cientista de combate. Tanto o convencimento quanto o treino são árduos, e o candidato deve provar que tem intenções puras, seguindo um código de conduta ou as obrigações e restrições de uma divindade que canaliza energia positiva. Antes de revelar os segredos da armadura, o professor ainda avaliará o candidato durante uma aventura onde ele não pode deixar nada para a sorte, deve ter certeza do resultado de todas as suas ações, sejam falhas ou sucessos. O jogador precisa adivinhar o resultado das rolagens ou apenas escolher 1, 10 ou 20.',
+    marca: {
+      name: 'Método Científico',
+      desc: 'Uma vez por cena, quando tiver sucesso em um teste de perícia, você pode anotar o valor obtido no dado. Da próxima vez que fizer um teste da mesma perícia na cena, você pode substituir o valor rolado pelo valor anotado.'
+    },
+    detalhes: {
+      titulo: 'Traje de Batalha',
+      conteudo: 'O traje de batalha é uma armadura mundana qualquer à sua escolha quando a recebe ou constrói outra. Ela não reduz o seu deslocamento se for pesada e você não aplica a penalidade de armadura em testes para ativar engenhocas enquanto estiver vestido. Além disso, se outra criatura vestir seu traje, não recebe nenhum benefício concedido por ele. Se ele for destruído, você pode construir outro com um mês de trabalho.',
+      arsenal: []
+    },
+    poderes: [
+      {
+        name: 'Traje de Batalha',
+        req: 'Couraceiro',
+        desc: 'Você recebe um Traje de Batalha (veja o quadro). Ele tem uma melhoria e a cada dois outros poderes de Cientista de Combate que possua, recebe mais uma melhoria a sua escolha, cujos requisitos ela possa cumprir.'
+      },
+      {
+        name: 'Inteligência Programada',
+        req: 'Traje de Batalha, Autômato',
+        desc: `Você une seu traje de batalha e seu autômato em uma única criação inteligente. Ele passa a conceder os benefícios do seu autômato e de um tipo adicional de parceiro iniciante dentre os permitidos. Se ele for do tipo montaria, você recebe os benefícios de estar montado se estiver vestindo seu traje.`
+      },
+      {
+        name: 'Lentes de Mitral',
+        req: 'Traje de Batalha, Encontrar Fraqueza',
+        desc: 'Quando está vestindo seu traje de batalha, pode usar Encontrar Fraqueza em qualquer tipo de criatura. Além disso, os bônus dessa habilidade passam a se aplicar também a rolagens de dano e aumentam em +1 para cada dois outros poderes de Cientista de Combate.'
+      },
+      {
+        name: 'Movimento de Resgate',
+        req: 'Traje de Batalha',
+        desc: 'Quando um aliado em alcance curto for alvo de um ataque ou efeito em área, você pode gastar 1 PM para fazer seu traje de combate deixar você e se vestir nesse aliado. O aliado recém-vestido recebe +5 em testes de resistência e na Defesa contra o ataque ou efeito. Seu traje retorna para você no início do seu turno.'
+      },
+      {
+        name: 'Mestre Engenheiro',
+        req: 'Quatro poderes de Cientista de Combate.',
+        desc: 'Seu traje de combate recebe um encanto à sua escolha. Além disso, escolha uma engenhoca acoplada nele que tenha alcance pessoal. Enquanto estiver vestindo seu traje, você está sempre sob efeito da versão básica dessa engenhoca. Se sua duração for sustentada, você pode escolher quando ela se torna ativa ao sustentar ou não o efeito. Você pode mudar a engenhoca afetada sempre que fizer um descanso.'
+      }
+    ]
+  },
+  {
+    id: 'guerreiro-flamula',
+    name: 'Guerreiro da Flâmula Gloriosa',
+    source: 'brew',
+    exclusiva: false,
+    admissao: 'Apenas através de encontros de sorte surgem novos guerreiros da flâmula gloriosa. O candidato primeiro deve ter a sorte (ou o azar) de encontrar um guerreiro em apuros. Geralmente eles são encontrados em ermos bandidos, masmorras perigosas ou até mesmo em áreas da tormenta, e muitas vezes são vistos defendendo algum inocente de um perigo mortal. O candidato deve lutar ao lado do guerreiro e se recusar a fugir ou abandoná-lo, mesmo quando a situação parecer perdida. Se o veterano cair, o candidato deve salvar sua vida não importa o custo. Ao vencerem, se o candidato recusar qualquer recompensa pela ajuda, o colega rasgará um pedaço da sua própria Flâmula para presentear o novo amigo, e o candidato terá se tornado glorioso',
+    marca: {
+      name: 'Veja Minha Flâmula',
+      desc: 'Você recebe uma Flâmula Gloriosa, um item de vestuário que fornece um bônus de +5 em Diplomacia para mudar atitude. Enquanto veste a flâmula, mesmo se falhar por 5 ou mais, a atitude do personagem não muda na direção oposta. Se perder sua Flâmula, você pode escolher outro objeto para ser ela no final da cena. O objeto não é importante, e sim o seu significado.'
+    },
+    poderes: [
+      {
+        name: 'Cooperação Alegre',
+        req: 'Vontade de Ferro',
+        desc: 'Se você estiver vestindo sua Flâmula, um aliado pode pedir sua ajuda (uma ação livre). Se você aceitar o pedido, recebe +2 no próximo teste de perícia relacionado ao pedido durante a cena e +3m de deslocamento apenas para se aproximar daquele aliado.'
+      },
+      {
+        name: 'Ajudar Já é a Recompensa',
+        req: 'Cooperação Alegre',
+        desc: `Você recebe +10 em testes de ajuda e pode prestar ajuda a um aliado adjacente como uma reação uma vez por cena. Quando um aliado passa em um teste em que você ajudou, você recebe 2 PM temporários.`
+      },
+      {
+        name: 'Aura Impávida',
+        req: 'Cooperação Alegre',
+        desc: 'Você pode gastar 2 PM para gerar uma aura com 9m de raio a partir de você e duração sustentada. Aliados na área recebem imunidade a medo. Aliados já imunes a medo recebem imunidade a cansaço em vez disso. Se possuir Aura Sagrada, ela também têm esses efeitos enquanto está ativa.'
+      },
+      {
+        name: 'Onde quer que Esteja',
+        req: 'Cooperação Alegre, dois outros poderes de guerreiro da flâmula gloriosa.',
+        desc: 'Qualquer aliado que o conheça e já tenha visto sua Flâmula alguma vez, não importa onde esteja, pode pedir por sua ajuda em uma situação de vida ou morte. Quando aceita um pedido assim, você pode gastar uma ação completa e 6 PM para transportar você e até quatro outras criaturas voluntárias em alcance curto para o local de quem pediu ajuda. No final da cena, você e todos que foram junto retornam para onde estavam.'
+      },
+      {
+        name: 'Nunca Sozinho',
+        req: 'Onde quer que Esteja, ter salvado a vida de outro guerreiro da flâmula gloriosa.',
+        desc: 'Como uma ação livre, você pode pedir ajuda a outro guerreiro da flâmula gloriosa que já tenha conhecido, e que surge ao seu lado pronto para ajudar. Ele é um parceiro mestre de um tipo qualquer (de acordo com o NPC), não conta para o seu limite de parceiros e dura pela cena, voltando para onde quer que tenha saído depois de uma breve comemoração ou lição de moral. Você pode pedir ajuda dessa forma apenas uma vez por aventura, por guerreiro.'
+      },
+      {
+        name: 'Portador Incandescente',
+        req: 'Cooperação Alegre',
+        desc: 'Você aprende e pode lançar Toque Chocante, Luz e Relâmpago como um arcanista do seu nível. Seu atributo-chave para essas magias é Carisma e todo dano causado por elas é de luz em vez de eletricidade. Se possuir outros dois poderes de Guerreiro da Flâmula Gloriosa, pode escolher não afetar aliados na área quando lança essas magias.'
+      }
+    ]
+  },
+  {
+    id: 'espirito-vinganca',
+    name: 'Espírito da Vingança',
+    source: 'brew',
+    exclusiva: false,
+    admissao: 'O candidato precisa morrer, ou ao menos ser derrotado, antes de se tornar um espírito da vingança. Ele deve perder algo importante pelas mãos de um adversário e jurar vingança antes de sua alma poder descansar. Sua convicção em recusar a passagem para os mundos dos deuses, o candidato acaba atraindo um espírito vingativo, assim como ele se encontra. Pode ser uma alma que pereceu nas mesmas condições dele no passado, ou outro tipo de fantasma poderoso. Ele oferece uma barganha e o candidato deve aceitar, continuando no mundo material. Antes de despertar novos poderes, porém, o candidato precisa provar sua convicção para o espírito, participando de uma aventura contra o alvo de sua vingança na qual dividirá o controle de suas ações com o espírito. Se sobreviver, terá pleno controle e se fundido com uma alma poderosa.',
+    marca: {
+      name: 'Vingança Espectral',
+      desc: 'Escolha um alvo da sua vingança. Pode ser um inimigo específico, uma organização ou um tipo de criatura, de acordo com o mestre. Você se torna uma criatura do tipo espírito e suas habilidades custam −1 PM se estiver agindo contra um alvo de sua vingança ou contra algo relacionado a ele.'
+    },
+    poderes: [
+      {
+        name: 'Fantasma Pálido',
+        req: '',
+        desc: 'Você pode gastar uma ação livre e 3 PM para assumir uma forma de energia translúcida. Nessa forma você recebe um bônus de +2 em jogadas de ataque, rolagens de dano e camuflagem leve, porém você recebe vulnerabilidade a dano (recebe 50% de dano a mais de qualquer fonte de dano). Para cada dois outros poderes de Espírito da Vingança os bônus aumentam em +1.'
+      },
+      {
+        name: 'Cólera Aterradora',
+        req: 'Fantasma Pálido, treinado em Intimidação',
+        desc: `Quando faz um acerto crítico ou reduz um inimigo a 0 PV ou menos, pode gastar 3 PM para demonstrar essa ação de forma assustadora. Todos os inimigos em alcance médio que possam vê-lo fazem um teste de Vontade (CD Car). Se falharem, ficam assustados por uma rodada e então abalados pela cena. Se passarem, ficam abalados por uma rodada.`
+      },
+      {
+        name: 'Marca Mental',
+        req: 'Fantasma pálido',
+        desc: 'Você pode gastar uma ação de movimento para marcar a mente de uma criatura em alcance curto até o seu próximo descanso. Você recebe +5 em furtividade e ignora camuflagem contra criaturas marcadas, e consegue ver a silhueta delas mesmo através de barreiras sólidas. Se acertar um ataque enquanto na forma de Fantasma Pálido, você pode usar essa habilidade contra o alvo do ataque como uma ação livre. Você pode ter um número de criaturas marcadas igual ao seu Carisma.'
+      },
+      {
+        name: 'Manipular Marcados',
+        req: 'Marca Mental, ter coagido um alvo marcado',
+        desc: 'Você pode gastar uma ação completa e 3 PM para manipular a mente de criaturas marcadas pela sua Marca Mental. Profira uma ordem como “não ataquem a mim ou meus aliados”, “sigam-me” ou “não saiam desta sala”. A ordem não pode ser genérica demais (como “ajude-me”, por exemplo), nem forçar atos suicidas. As criaturas marcadas fazem um teste de Vontade (CD Car), se falharem, devem obedecer a ordem durante a cena, gastando todas as ações de seu turno para isso. A cada rodada as criaturas podem repetir o teste de Vontade. Se passarem, ou ao final da cena, o que vier primeiro, voltam a si e perdem a marca.'
+      },
+      {
+        name: 'Passo do Espectro',
+        req: 'Fantasma Pálido',
+        desc: 'Enquanto estiver na forma de Fantasma Pálido, uma vez por turno, você pode gastar 2 PM para se transportar para um ponto adjacente a um inimigo em alcance médio que esteja vendo.'
+      }
+    ]
+  },
 
 
 ];

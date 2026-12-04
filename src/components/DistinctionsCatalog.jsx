@@ -7,7 +7,8 @@ const SOURCE_LABELS = {
   deuses: 'Deuses de Arton',
   'heróicas': 'Jornada Heróica',
   'revista-tormenta': 'Revista Tormenta',
-  dragao: 'Dragão Brasil'
+  dragao: 'Dragão Brasil',
+  brew: 'Homebrew'
 };
 
 // Source badge CSS modifier classes
@@ -16,7 +17,8 @@ const SOURCE_CLASSES = {
   deuses: 'badge-source-deuses',
   'heróicas': 'badge-source-heroicas',
   'revista-tormenta': 'badge-source-revista',
-  dragao: 'badge-source-dragao'
+  dragao: 'badge-source-dragao',
+  brew: 'badge-source-brew'
 };
 
 // Normalize text for accent-insensitive and case-insensitive search
@@ -317,6 +319,12 @@ export default function DistinctionsCatalog({ onBack }) {
               onClick={() => setSelectedSource('dragao')}
             >
               Dragão Brasil ({sourceCounts['dragao'] || 0})
+            </button>
+            <button
+              className={`dist-filter-chip ${selectedSource === 'brew' ? 'active' : ''}`}
+              onClick={() => setSelectedSource('brew')}
+            >
+              Homebrew ({sourceCounts['brew'] || 0})
             </button>
           </div>
 
