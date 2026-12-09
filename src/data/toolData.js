@@ -3083,7 +3083,7 @@ export const distincoes = [
     id: 'dancarino-poeira',
     name: 'Dançarino da Poeira',
     source: 'brew',
-    exclusiva: true,
+    exclusiva: false,
     admissao: 'O candidato deve encontrar uma roda da poeira em algum bar, terreiro, comunidade, etc. Deve conversar e se tornar amigo dos participantes, o que geralmente leva alguns meses de convívio. Para ser introduzido, o personagem deve se mostrar um bom dançarino, geralmente atestado por sua capacidade acrobática. Chegará o dia do seu "batismo", uma roda especial onde o candidato terá que "lutar" contra todos os outros membros da roda, um a um. Não é uma luta real, e o candidato pode falhar algumas vezes, exceto na primeira luta ou na última, contra o mestre, caso contrário será ridicularizado e precisará pagar uma rodada de bebidas para os participantes, mas pode tentar novamente quando houver outra roda.',
     marca: {
       name: 'Exercício da Alma',
@@ -3285,6 +3285,44 @@ Você pode ter outros usos e formas criativas para Construtos de Gelo até de ta
         name: 'Passo do Espectro',
         req: 'Fantasma Pálido',
         desc: 'Enquanto estiver na forma de Fantasma Pálido, uma vez por turno, você pode gastar 2 PM para se transportar para um ponto adjacente a um inimigo em alcance médio que esteja vendo.'
+      }
+    ]
+  },
+  {
+    id: 'mandingueiro',
+    name: 'Mandingueiro',
+    source: 'brew',
+    exclusiva: false,
+    admissao: 'A arte da mandinga não se aprende com um mestre ou em livros como a maioria das artes místicas, ela vem a partir da renúncia absoluta do conjurador às muletas da magia: objetos e dogmas tradicionais. Ironicamente o candidato deve primeiro conhecer o uso desses objetos, ele deve ter passado uma aventura inteira usando e dependendo de um esotérico para então decidir que não irá precisar mais deles, não de sua forma tradicional. O candidato deve então procurar por um local com grande foco mágico, geralmente com perigos mortais ou no local ou na jornada. Lá ele deve comungar com a magia intensamente. Para alguns isso é uma experiência de vida simples, outros forçam o processo e sofrem com a fadiga. Ao fim, sentindo a magia fluindo por seu ser, o candidato aprende que o importante não é a forma de algo, mas sim sua natureza.',
+    marca: {
+      name: 'Condutor da Magia',
+      desc: 'Enquanto mantiver pelo menos uma mão livre (sem empunhar itens), você recebe +2 na CD de suas magias. Se ocupar todas as mãos com itens, perde esse benefício pela cena. Você ainda pode usar as mãos para outros propósitos como escalar ou agarrar.'
+    },
+    poderes: [
+      {
+        name: 'Patuás',
+        req: 'Treinado em misticismo, capacidade de lançar magias de 2º círculo',
+        desc: 'Você pode enfeitar uma armadura, arma ou vestimenta para que ela funcione como um esotérico de um tipo à sua escolha. Enquanto estiver empunhando ou vestindo o item anexado, você conta como se estivesse empunhando o esotérico. Você leva uma semana para enfeitar um item dessa forma e pode ter apenas um item enfeitado por vez.'
+      },
+      {
+        name: 'Coleção de Miçangas',
+        req: 'Patuás',
+        desc: `Durante um descanso, você pode armazenar catalizadores junto do seu item enfeitado e eles também contam como se estivessem empunhados enquanto armazenados. Você pode ter um número de catalizadores armazenados igual à quantidade de poderes dessa distinção.`
+      },
+      {
+        name: 'Fantasia Ritualística',
+        req: 'Patuás e Companheiro animal, Parceiro animal ou Familiar',
+        desc: 'Você prepara seu seu parceiro animal ou familiar com uma vestimenta, pintura ou outro tipo de acessório ritual e ele passa a fornecer um benefício de um tipo de familiar básico à sua escolha (além dos seus benefícios normais). Você pode mudar o benefício durante um descanso.'
+      },
+      {
+        name: 'Totem de Fluxo',
+        req: 'Patuás e capacidade de lançar magias de 3º círculo',
+        desc: 'Uma vez por cena, você pode gastar uma ação completa e 2 PM para erguer um totem em um espaço adjacente que dura até o fim da cena. Enquanto estiver em alcance curto do totem, você pode fazer com que ele sustente um efeito em vez de você (Você ainda paga o custo em PM). Se você sair do alcance, o efeito é pausado até você voltar. O totem é imune a dano, mas uma criatura adjacente pode gastar uma ação completa para destruí-lo.'
+      },
+      {
+        name: 'Transe Ancestral',
+        req: 'Patuás e dois outros poderes da distinção',
+        desc: 'Enquanto estiver sob o efeito de Condutor da Magia, o alcance do seu totem passa para médio e você passa a poder lançar magias a partir do seu totem ou do seu parceiro ou familiar vestido com a Fantasia Ritualística contanto que estejam em alcance médio. Além disso, uma vez por turno, ao lançar uma magia usando um catalizador da sua coleção de miçangas, pode aplicar os efeitos de dois desses catalizadores ao mesmo tempo gastando apenas um deles.'
       }
     ]
   },
