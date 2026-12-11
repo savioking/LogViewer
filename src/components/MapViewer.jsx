@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { TransformWrapper, TransformComponent, KeepScale } from 'react-zoom-pan-pinch';
 import fallbackDeheon from '../data/map/deheon.jpg';
+import CopyLinkButton from './CopyLinkButton';
 
 // Dynamic image resolver for maps in ../data/map/
 const mapImages = import.meta.glob('../data/map/*.{png,jpg,jpeg,svg,webp,gif}', {
@@ -28,7 +29,7 @@ function resolveMapImage(imageRef) {
   return imageRef;
 }
 
-export default function MapViewer({ campaign }) {
+export default function MapViewer({ campaign, selectedMapId, onSelectMap }) {
   // Normalize maps list
   const maps =
     campaign?.maps && campaign.maps.length > 0
@@ -43,8 +44,17 @@ export default function MapViewer({ campaign }) {
           },
         ];
 
-  const [activeMapId, setActiveMapId] = useState(maps[0]?.id || 'deheon');
+  const defaultMapId = maps[0]?.id || 'deheon';
+  const [activeMapId, setActiveMapId] = useState(selectedMapId || defaultMapId);
   const [activePoint, setActivePoint] = useState(null);
+
+  useEffect(() => {
+    if (selectedMapId && maps.some((m) => m.id === selectedMapId)) {
+      setActiveMapId(selectedMapId);
+    } else if (!selectedMapId) {
+      setActiveMapId(defaultMapId);
+    }
+  }, [selectedMapId, defaultMapId]);
 
   // Get current active map
   const currentMap = maps.find((m) => m.id === activeMapId) || maps[0];
@@ -56,6 +66,9 @@ export default function MapViewer({ campaign }) {
     if (mapId !== activeMapId) {
       setActiveMapId(mapId);
       setActivePoint(null);
+    }
+    if (onSelectMap) {
+      onSelectMap(mapId);
     }
   };
 
@@ -76,21 +89,6 @@ export default function MapViewer({ campaign }) {
                 className={`map-tab-btn ${isSelected ? 'active' : ''}`}
                 onClick={() => handleSelectMap(mapItem.id)}
               >
-                {/* <svg
-                  className="map-tab-icon"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
-                  <line x1="8" y1="2" x2="8" y2="18" />
-                  <line x1="16" y1="6" x2="16" y2="22" />
-                </svg> */}
                 <span>{mapItem.title || mapItem.name || 'Mapa'}</span>
                 {mapItem.points && mapItem.points.length > 0 && (
                   <span className="map-tab-count">{mapItem.points.length}</span>
@@ -103,7 +101,14 @@ export default function MapViewer({ campaign }) {
 
       {/* Map Header with title and description */}
       <div className="map-header">
-        <h2>{currentMap?.title || currentMap?.name || 'Mapa de Campanha'}</h2>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
+          <h2>{currentMap?.title || currentMap?.name || 'Mapa de Campanha'}</h2>
+          <CopyLinkButton
+            tab="map"
+            id={currentMap?.id}
+            title={`Copiar link para o mapa ${currentMap?.title || ''}`}
+          />
+        </div>
         {currentMap?.description && (
           <p className="map-header-description">{currentMap.description}</p>
         )}

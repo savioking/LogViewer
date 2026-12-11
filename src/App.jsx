@@ -10,10 +10,13 @@ import Timeline from './components/Timeline';
 import DistinctionsCatalog from './components/DistinctionsCatalog';
 import Bestiary from './components/Bestiary';
 import { campaignData } from './data/campaignData';
+import { parseHash, buildHash } from './utils/deepLink';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('dashboard');
-  const [activeId, setActiveId] = useState(null);
+  const initialRoute = parseHash(window.location.hash);
+  const [activeTab, setActiveTab] = useState(initialRoute.tab);
+  const [activeId, setActiveId] = useState(initialRoute.id);
+  const [activeSubId, setActiveSubId] = useState(initialRoute.subId);
   const [theme, setTheme] = useState('dark');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -22,11 +25,54 @@ export default function App() {
     document.body.className = theme === 'dark' ? 'theme-dark' : 'theme-parchment';
   }, [theme]);
 
+  // Synchronize state with URL hash on initial load, manual hash edits, and back/forward buttons
+  useEffect(() => {
+    const syncFromHash = () => {
+      const parsed = parseHash(window.location.hash);
+      setActiveTab(parsed.tab);
+      setActiveId(parsed.id);
+      setActiveSubId(parsed.subId);
+
+      const canonical = buildHash(parsed.tab, parsed.id, parsed.subId);
+      if (window.location.hash && canonical && window.location.hash !== canonical) {
+        window.history.replaceState(null, '', canonical);
+      } else if (window.location.hash && !canonical) {
+        window.history.replaceState(
+          null,
+          '',
+          `${window.location.pathname}${window.location.search}`
+        );
+      }
+    };
+
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncFromHash);
+      window.removeEventListener('popstate', syncFromHash);
+    };
+  }, []);
+
   // Handle navigation requests
-  const handleSelectTab = (tab, id) => {
+  const handleSelectTab = (tab, id = null, subId = null) => {
     setActiveTab(tab);
     setActiveId(id);
+    setActiveSubId(subId);
     setIsMobileMenuOpen(false); // Close mobile sidebar on navigation
+
+    const targetHash = buildHash(tab, id, subId);
+    if (targetHash) {
+      if (window.location.hash !== targetHash) {
+        window.history.pushState(null, '', targetHash);
+      }
+    } else if (window.location.hash) {
+      window.history.pushState(
+        null,
+        '',
+        `${window.location.pathname}${window.location.search}`
+      );
+    }
   };
 
   // Find the selected session if activeTab is 'session'
@@ -94,7 +140,11 @@ export default function App() {
         )}
 
         {activeTab === 'map' && (
-          <MapViewer campaign={campaignData} />
+          <MapViewer
+            campaign={campaignData}
+            selectedMapId={activeId}
+            onSelectMap={(mapId) => handleSelectTab('map', mapId)}
+          />
         )}
 
         {activeTab === 'timeline' && (
@@ -113,7 +163,11 @@ export default function App() {
           activeId === 'attribute-calculator' ? (
             <AttributeCalculator onBack={() => handleSelectTab('tools', null)} />
           ) : activeId === 'distinctions' ? (
-            <DistinctionsCatalog onBack={() => handleSelectTab('tools', null)} />
+            <DistinctionsCatalog
+              selectedDistinctionId={activeSubId}
+              onSelectDistinction={(distId) => handleSelectTab('tools', 'distinctions', distId)}
+              onBack={() => handleSelectTab('tools', null)}
+            />
           ) : (
             <ToolsIndex onSelectTool={(toolId) => handleSelectTab('tools', toolId)} />
           )

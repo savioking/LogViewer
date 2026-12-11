@@ -1,5 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { distincoes } from '../data/toolData';
+import CopyLinkButton from './CopyLinkButton';
 
 // Format source names into friendly readable labels
 const SOURCE_LABELS = {
@@ -49,8 +50,6 @@ function HighlightText({ text, query }) {
   let currentIndex = 0;
 
   // Mapping characters from original string to normalized string
-  // Note: in Portuguese NFD decomposition can change string length slightly if not recombined,
-  // so we build an index map between original chars and normalized characters.
   const normChars = [];
   const charMap = []; // normIndex -> origIndex
   for (let i = 0; i < text.length; i++) {
@@ -68,16 +67,13 @@ function HighlightText({ text, query }) {
     if (matchIdx === -1) break;
 
     const startOrig = charMap[matchIdx];
-    // Find the end index in original string
     const matchEndNorm = matchIdx + normalizedQuery.length;
     const endOrig = matchEndNorm < charMap.length ? charMap[matchEndNorm] : text.length;
 
-    // Push preceding non-matched text
     if (startOrig > currentIndex) {
       segments.push(text.slice(currentIndex, startOrig));
     }
 
-    // Push highlighted match
     segments.push(
       <mark key={`h-${startOrig}-${matchIdx}`} className="dist-highlight">
         {text.slice(startOrig, endOrig)}
@@ -95,12 +91,50 @@ function HighlightText({ text, query }) {
   return <>{segments}</>;
 }
 
-export default function DistinctionsCatalog({ onBack }) {
+export default function DistinctionsCatalog({
+  selectedDistinctionId = null,
+  onSelectDistinction,
+  onBack
+}) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSource, setSelectedSource] = useState('all');
   const [selectedExclusiva, setSelectedExclusiva] = useState('all');
   const [sortBy, setSortBy] = useState('name-asc');
-  const [expandedIds, setExpandedIds] = useState(new Set());
+  const [expandedIds, setExpandedIds] = useState(
+    () => new Set(selectedDistinctionId ? [selectedDistinctionId] : [])
+  );
+  const [highlightedId, setHighlightedId] = useState(selectedDistinctionId);
+  const cardRefs = useRef({});
+
+  // Auto-expand, scroll to, and briefly highlight deep-linked distinction
+  useEffect(() => {
+    if (!selectedDistinctionId) return;
+
+    setExpandedIds((prev) => {
+      if (prev.has(selectedDistinctionId)) return prev;
+      const next = new Set(prev);
+      next.add(selectedDistinctionId);
+      return next;
+    });
+    setHighlightedId(selectedDistinctionId);
+
+    // Wait a tick for the card to render/expand before scrolling into view
+    const scrollTimer = setTimeout(() => {
+      const el = cardRefs.current[selectedDistinctionId];
+      if (el && typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 80);
+
+    const clearHighlightTimer = setTimeout(() => {
+      setHighlightedId((curr) => (curr === selectedDistinctionId ? null : curr));
+    }, 2800);
+
+    return () => {
+      clearTimeout(scrollTimer);
+      clearTimeout(clearHighlightTimer);
+    };
+  }, [selectedDistinctionId]);
 
   // Count items per source for badge filters
   const sourceCounts = useMemo(() => {
@@ -209,10 +243,14 @@ export default function DistinctionsCatalog({ onBack }) {
   const toggleExpand = (id) => {
     setExpandedIds(prev => {
       const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
+      const willExpand = !next.has(id);
+      if (willExpand) {
         next.add(id);
+      } else {
+        next.delete(id);
+      }
+      if (onSelectDistinction) {
+        onSelectDistinction(willExpand ? id : null);
       }
       return next;
     });
@@ -224,6 +262,9 @@ export default function DistinctionsCatalog({ onBack }) {
 
   const collapseAll = () => {
     setExpandedIds(new Set());
+    if (onSelectDistinction) {
+      onSelectDistinction(null);
+    }
   };
 
   const clearFilters = () => {
@@ -236,13 +277,21 @@ export default function DistinctionsCatalog({ onBack }) {
     <div className="distinctions-container fade-in">
       {/* Header Bar */}
       <div className="distinctions-top-bar">
-        <button className="distinctions-back-btn" onClick={onBack}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          Voltar para Ferramentas
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
+          <button className="distinctions-back-btn" onClick={onBack}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Voltar para Ferramentas
+          </button>
+
+          <CopyLinkButton
+            tab="tools"
+            id="distinctions"
+            title="Copiar link para o Catálogo de Distinções"
+          />
+        </div>
 
         <div className="distinctions-header-text">
           <h2 className="distinctions-page-title">Catálogo de Distinções</h2>
@@ -400,12 +449,16 @@ export default function DistinctionsCatalog({ onBack }) {
         <div className="distinctions-cards-list">
           {filteredDistinctions.map((d) => {
             const isExpanded = expandedIds.has(d.id);
+            const isHighlighted = highlightedId === d.id;
             const matchReasons = getMatchReasons(d);
 
             return (
               <div
                 key={d.id}
-                className={`distinction-card ${isExpanded ? 'expanded' : 'collapsed'}`}
+                ref={(el) => {
+                  cardRefs.current[d.id] = el;
+                }}
+                className={`distinction-card ${isExpanded ? 'expanded' : 'collapsed'} ${isHighlighted ? 'deep-link-highlight' : ''}`}
               >
                 {/* Clickable Header for Expand/Collapse */}
                 <div
@@ -444,13 +497,6 @@ export default function DistinctionsCatalog({ onBack }) {
                         <span className="dist-badge badge-powers-count">
                           {d.poderes?.length || 0} Poderes
                         </span>
-
-                        {/* Arsenal / Special rules badge if present */}
-                        {/* {d.detalhes && (
-                          <span className="dist-badge badge-special-rules" title={d.detalhes.titulo}>
-                            {d.detalhes.arsenal?.length ? `📦 ${d.detalhes.arsenal.length} Itens de Arsenal` : '📜 Regras Especiais'}
-                          </span>
-                        )} */}
                       </div>
                     </div>
 
@@ -465,6 +511,14 @@ export default function DistinctionsCatalog({ onBack }) {
                           ))}
                         </div>
                       )}
+
+                      <CopyLinkButton
+                        tab="tools"
+                        id="distinctions"
+                        subId={d.id}
+                        compact={true}
+                        title={`Copiar link para ${d.name}`}
+                      />
 
                       <div className={`dist-chevron-icon ${isExpanded ? 'rotated' : ''}`}>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -491,7 +545,6 @@ export default function DistinctionsCatalog({ onBack }) {
                     {/* Section 1: Admissão */}
                     <div className="dist-section dist-admissao-section">
                       <div className="dist-section-title">
-                        {/* <span className="dist-section-icon">📜</span> */}
                         <h4>Admissão</h4>
                       </div>
                       <div className="dist-admissao-box">
@@ -559,7 +612,6 @@ export default function DistinctionsCatalog({ onBack }) {
                     {/* Section 4: Poderes da Distinção */}
                     <div className="dist-section dist-poderes-section">
                       <div className="dist-section-title">
-                        {/* <span className="dist-section-icon">⚡</span> */}
                         <h4>Poderes ({d.poderes?.length || 0})</h4>
                       </div>
                       <div className="dist-powers-grid">

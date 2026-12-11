@@ -1,4 +1,5 @@
 import React from 'react';
+import CopyLinkButton from './CopyLinkButton';
 
 export default function ToolsIndex({ onSelectTool }) {
   const tools = [
@@ -18,9 +19,26 @@ export default function ToolsIndex({ onSelectTool }) {
 
   return (
     <div style={{ maxWidth: '1200px', margin: '0 auto' }} className="fade-in">
-      <h2 style={{ fontFamily: 'var(--font-title)', color: 'var(--text-accent)', marginBottom: '24px', borderBottom: '1px solid var(--border-primary)', paddingBottom: '12px' }}>
-        Ferramentas da Campanha
-      </h2>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '12px',
+          flexWrap: 'wrap',
+          marginBottom: '24px',
+          borderBottom: '1px solid var(--border-primary)',
+          paddingBottom: '12px'
+        }}
+      >
+        <h2 style={{ fontFamily: 'var(--font-title)', color: 'var(--text-accent)', margin: 0 }}>
+          Ferramentas da Campanha
+        </h2>
+        <CopyLinkButton
+          tab="tools"
+          title="Copiar link para Ferramentas"
+        />
+      </div>
       
       <div style={{ 
         display: 'grid', 
@@ -41,7 +59,8 @@ export default function ToolsIndex({ onSelectTool }) {
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              textAlign: 'center'
+              textAlign: 'center',
+              position: 'relative'
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = 'translateY(-4px)';
@@ -52,6 +71,14 @@ export default function ToolsIndex({ onSelectTool }) {
               e.currentTarget.style.boxShadow = 'none';
             }}
           >
+            <div style={{ position: 'absolute', top: '12px', right: '12px' }}>
+              <CopyLinkButton
+                tab="tools"
+                id={tool.id}
+                compact={true}
+                title={`Copiar link para ${tool.name}`}
+              />
+            </div>
             <div style={{ fontSize: '3rem', marginBottom: '16px' }}>{tool.icon}</div>
             <h3 style={{ color: 'var(--text-primary)', marginBottom: '12px', fontSize: '1.2rem' }}>{tool.name}</h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: '1.5' }}>

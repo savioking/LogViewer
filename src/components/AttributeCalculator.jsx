@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { pointCosts, races } from '../data/toolData';
+import CopyLinkButton from './CopyLinkButton';
 
 export default function AttributeCalculator({ onBack }) {
   const [availablePoints, setAvailablePoints] = useState(10);
@@ -94,24 +95,32 @@ export default function AttributeCalculator({ onBack }) {
 
   return (
     <div style={{ padding: '24px', maxWidth: '800px', margin: '0 auto' }}>
-      <div style={{ display: 'flex', alignItems: 'center', marginBottom: '24px' }}>
-        <button 
-          onClick={onBack}
-          style={{
-            background: 'transparent',
-            border: '1px solid var(--border-primary)',
-            color: 'var(--text-primary)',
-            padding: '8px 16px',
-            borderRadius: '4px',
-            cursor: 'pointer',
-            marginRight: '16px'
-          }}
-        >
-          ← Voltar
-        </button>
-        <h2 style={{ fontFamily: 'var(--font-title)', color: 'var(--text-accent)', margin: 0 }}>
-          Calculadora de Atributos
-        </h2>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '24px' }}>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <button 
+            onClick={onBack}
+            style={{
+              background: 'transparent',
+              border: '1px solid var(--border-primary)',
+              color: 'var(--text-primary)',
+              padding: '8px 16px',
+              borderRadius: '4px',
+              cursor: 'pointer',
+              marginRight: '16px'
+            }}
+          >
+            ← Voltar
+          </button>
+          <h2 style={{ fontFamily: 'var(--font-title)', color: 'var(--text-accent)', margin: 0 }}>
+            Calculadora de Atributos
+          </h2>
+        </div>
+
+        <CopyLinkButton
+          tab="tools"
+          id="attribute-calculator"
+          title="Copiar link para a Calculadora de Atributos"
+        />
       </div>
 
       <div style={{ 
@@ -267,10 +276,6 @@ export default function AttributeCalculator({ onBack }) {
                     >-</button>
                   </div>
                 </div>
-
-                {/* <div style={{ color: fixedBonus > 0 ? '#4CAF50' : fixedBonus < 0 ? '#F44336' : 'var(--text-secondary)', textAlign: 'center'}}>
-                  {fixedBonus > 0 ? `+${fixedBonus}` : (fixedBonus === 0 ? '-' : fixedBonus)}
-                </div> */}
 
                 <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                   

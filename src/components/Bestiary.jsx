@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { bestiarioData, bestiarioFactions } from '../data/bestiarioData';
+import CopyLinkButton from './CopyLinkButton';
 
 // Carrega automaticamente todas as imagens da pasta assets/bestiario
 const bestiaryImages = import.meta.glob('../assets/bestiario/*.{png,jpg,jpeg,svg,webp,gif}', {
@@ -48,14 +49,21 @@ function ThreatDetail({ threat, onBack }) {
 
   return (
     <div className="fade-in bestiary-detail-wrapper" style={{ paddingBottom: '40px' }}>
-      {/* Botão de retorno */}
-      <button
-        className="control-btn"
-        onClick={onBack}
-        style={{ marginBottom: '24px', alignSelf: 'flex-start' }}
-      >
-        ⬅ Voltar ao Bestiário
-      </button>
+      {/* Barra superior com botão de retorno e copiar link */}
+      <div className="detail-top-actions">
+        <button
+          className="control-btn"
+          onClick={onBack}
+        >
+          ⬅ Voltar ao Bestiário
+        </button>
+
+        <CopyLinkButton
+          tab="bestiario"
+          id={threat.id}
+          title={`Copiar link direto para ${threat.name}`}
+        />
+      </div>
 
       <div className="char-detail-container">
         {/* Coluna Esquerda: Retrato/Imagem e Metadados Principais */}
@@ -87,25 +95,6 @@ function ThreatDetail({ threat, onBack }) {
               {threat.type} • ND {threat.level == 0.5 ? '1/2' : threat.level == 0.25 ? '1/4' : threat.level}
             </div>
           </div>
-
-          {/* Ficha Resumida */}
-          {/* <div className="attributes-box">
-            <h3 className="attributes-title">Dados da Ameaça</h3>
-            <div className="attributes-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-              <div className="attribute-item">
-                <span className="attr-name">NÍVEL / ND</span>
-                <span className="attr-value">{threat.level}</span>
-              </div>
-              <div className="attribute-item">
-                <span className="attr-name">TIPO</span>
-                <span className="attr-value" style={{ fontSize: '0.95rem', marginTop: '6px' }}>{threat.type}</span>
-              </div>
-              <div className="attribute-item">
-                <span className="attr-name">HABILIDADES</span>
-                <span className="attr-value">{threat.skills ? threat.skills.length : 0}</span>
-              </div>
-            </div>
-          </div> */}
         </div>
 
         {/* Coluna Direita: Descrição, Habilidades e Lore */}
@@ -219,8 +208,14 @@ export default function Bestiary({ selectedThreatId, onSelectThreat, onBack }) {
     <div className="bestiary-container fade-in">
       {/* Cabeçalho */}
       <div className="bestiary-header">
-        <div className="bestiary-title-group">
-          <h2 className="bestiary-title">Bestiário</h2>
+        <div className="bestiary-title-group" style={{ width: '100%' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
+            <h2 className="bestiary-title">Bestiário</h2>
+            <CopyLinkButton
+              tab="bestiario"
+              title="Copiar link para o Bestiário"
+            />
+          </div>
           <p className="bestiary-subtitle">
             Catálogo de criaturas, monstros e adversários enfrentados durante a campanha.
           </p>

@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useRef } from 'react';
 import { parseLogFile } from '../utils/logParser';
 import CharacterAvatar from './CharacterAvatar';
+import CopyLinkButton from './CopyLinkButton';
 
 export default function LogViewer({ session, theme, onThemeChange }) {
   const [searchText, setSearchText] = useState('');
@@ -152,15 +153,22 @@ export default function LogViewer({ session, theme, onThemeChange }) {
         <div
           className="controls-header"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
+          style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', gap: '12px' }}
           title={isMenuOpen ? "Ocultar menu" : "Expandir menu"}
         >
           <span style={{ fontFamily: 'var(--font-title)', color: 'var(--text-accent)', fontWeight: 'bold' }}>
-            ⚙️ Aparência e Filtros
+            ⚙️ Aparência e Filtros — {session.title}
           </span>
-          <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-            {isMenuOpen ? '▲ Ocultar' : '▼ Expandir'}
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <CopyLinkButton
+              tab="session"
+              id={session.id}
+              title={`Copiar link para a sessão ${session.title}`}
+            />
+            <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+              {isMenuOpen ? '▲ Ocultar' : '▼ Expandir'}
+            </span>
+          </div>
         </div>
 
         {isMenuOpen && (
@@ -170,54 +178,54 @@ export default function LogViewer({ session, theme, onThemeChange }) {
               <div className="search-input-wrapper">
                 <input
                   type="text"
-              className="search-input"
-              placeholder="Buscar termos, diálogos ou ações..." 
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
-            />
-          </div>
+                  className="search-input"
+                  placeholder="Buscar termos, diálogos ou ações..." 
+                  value={searchText}
+                  onChange={(e) => setSearchText(e.target.value)}
+                />
+              </div>
 
-          <div className="theme-toggle-group">
-            <button 
-              className={`control-btn ${theme === 'dark' ? 'active' : ''}`}
-              onClick={() => onThemeChange('dark')}
-              title="Tema Escuro Fantasia"
-            >
-              🌙 Dark Fantasy
-            </button>
-            <button 
-              className={`control-btn ${theme === 'parchment' ? 'active' : ''}`}
-              onClick={() => onThemeChange('parchment')}
-              title="Tema Pergaminho Claro"
-            >
-              📜 Parchment
-            </button>
-          </div>
-        </div>
+              <div className="theme-toggle-group">
+                <button 
+                  className={`control-btn ${theme === 'dark' ? 'active' : ''}`}
+                  onClick={() => onThemeChange('dark')}
+                  title="Tema Escuro Fantasia"
+                >
+                  🌙 Dark Fantasy
+                </button>
+                <button 
+                  className={`control-btn ${theme === 'parchment' ? 'active' : ''}`}
+                  onClick={() => onThemeChange('parchment')}
+                  title="Tema Pergaminho Claro"
+                >
+                  📜 Parchment
+                </button>
+              </div>
+            </div>
 
-        {/* Row 2: Filtering Toggles & Swappable states */}
-        <div className="filters-section">
-          {/* Senders Filter List */}
-          <div className="filter-group">
-            <span className="filter-label">Voz:</span>
-            {availableActors.map(actor => (
-              <span 
-                key={actor}
-                className={`char-chip ${activeActors.includes(actor) ? 'active' : ''}`}
-                onClick={() => handleToggleActor(actor)}
-              >
-                {actor}
-              </span>
-            ))}
-            {activeActors.length > 0 && (
-              <button 
-                style={{ background: 'none', border: 'none', color: '#ff4d4d', cursor: 'pointer', fontSize: '0.8rem', textDecoration: 'underline' }}
-                onClick={() => setActiveActors([])}
-              >
-                Limpar filtros
-              </button>
-            )}
-          </div>
+            {/* Row 2: Filtering Toggles & Swappable states */}
+            <div className="filters-section">
+              {/* Senders Filter List */}
+              <div className="filter-group">
+                <span className="filter-label">Voz:</span>
+                {availableActors.map(actor => (
+                  <span 
+                    key={actor}
+                    className={`char-chip ${activeActors.includes(actor) ? 'active' : ''}`}
+                    onClick={() => handleToggleActor(actor)}
+                  >
+                    {actor}
+                  </span>
+                ))}
+                {activeActors.length > 0 && (
+                  <button 
+                    style={{ background: 'none', border: 'none', color: '#ff4d4d', cursor: 'pointer', fontSize: '0.8rem', textDecoration: 'underline' }}
+                    onClick={() => setActiveActors([])}
+                  >
+                    Limpar filtros
+                  </button>
+                )}
+              </div>
 
               {/* Visibility Switches */}
               <div className="filter-group">

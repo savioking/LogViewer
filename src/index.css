@@ -3017,3 +3017,83 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Deep Link & Copy Link Button Styles */
+.detail-top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.copy-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-secondary);
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  user-select: none;
+}
+
+.copy-link-btn:hover {
+  border-color: var(--border-primary);
+  color: var(--text-accent);
+  box-shadow: var(--shadow-glow);
+}
+
+.copy-link-btn.compact {
+  padding: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.copy-link-btn.copied {
+  border-color: #48bb78;
+  color: #48bb78;
+  background: rgba(72, 187, 120, 0.1);
+}
+
+.copy-link-tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  background: var(--bg-sidebar);
+  color: #48bb78;
+  border: 1px solid #48bb78;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+@keyframes deepLinkPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55);
+    border-color: var(--text-accent);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+    border-color: var(--text-accent);
+  }
+  100% {
+    box-shadow: none;
+  }
+}
+
+.distinction-card.deep-link-highlight {
+  animation: deepLinkPulse 2s ease-out;
+  border-color: var(--text-accent);
+}

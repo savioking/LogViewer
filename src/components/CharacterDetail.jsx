@@ -1,5 +1,6 @@
 import React from 'react';
 import CharacterAvatar from './CharacterAvatar';
+import CopyLinkButton from './CopyLinkButton';
 
 export default function CharacterDetail({ charId, campaign, onBack }) {
   const char = campaign.characters.find(c => c.id === charId);
@@ -15,22 +16,23 @@ export default function CharacterDetail({ charId, campaign, onBack }) {
     );
   }
 
-  // RPG modifier calculator
-  const getModifier = (value) => {
-    const mod = Math.floor((value - 10) / 2);
-    return mod >= 0 ? `+${mod}` : `${mod}`;
-  };
-
   return (
     <div className="fade-in" style={{ paddingBottom: '40px' }}>
-      {/* Back button */}
-      <button
-        className="control-btn"
-        onClick={onBack}
-        style={{ marginBottom: '24px', alignSelf: 'flex-start' }}
-      >
-        ⬅ Voltar ao Painel
-      </button>
+      {/* Top Action Bar: Back button & Copy Link */}
+      <div className="detail-top-actions">
+        <button
+          className="control-btn"
+          onClick={onBack}
+        >
+          ⬅ Voltar ao Painel
+        </button>
+
+        <CopyLinkButton
+          tab="character"
+          id={char.id}
+          title={`Copiar link direto para ${char.name}`}
+        />
+      </div>
 
       <div className="char-detail-container">
         {/* Left Column: Portrait and Attributes */}
@@ -60,7 +62,6 @@ export default function CharacterDetail({ charId, campaign, onBack }) {
                 <div key={attr} className="attribute-item">
                   <span className="attr-name">{attr}</span>
                   <span className="attr-value">{val > 0 ? '+'+val : val}</span>
-                  {/* <span className="attr-mod">{getModifier(val)}</span> */}
                 </div>
               ))}
             </div>
@@ -97,7 +98,6 @@ export default function CharacterDetail({ charId, campaign, onBack }) {
                 <span
                   key={idx}
                   className="skill-tag"
-                  // Differentiate color depending on spell or martial skill in CSS
                   data-skill={skill}
                 >
                   {skill}
