@@ -45,6 +45,8 @@ import fullgor_39_5 from './fullgor-dos-deuses/39-5.txt?raw';
 import fullgor_39 from './fullgor-dos-deuses/39.txt?raw';
 import fullgor_40 from './fullgor-dos-deuses/40.txt?raw';
 import fullgor_41 from './fullgor-dos-deuses/41.txt?raw';
+import fullgor_42 from './fullgor-dos-deuses/42.txt?raw';
+import fullgor_43 from './fullgor-dos-deuses/43.txt?raw';
 
 import mapDeheon from './map/deheon.jpg';
 import mapBase from './map/base.png';
@@ -477,6 +479,18 @@ export const campaignData = {
           title: '41. Festival',
           date: '04/12/2026',
           logText: fullgor_41
+        },
+        {
+          id: 'sessao-42',
+          title: '42. Emissária',
+          date: '09/12/2026',
+          logText: fullgor_42
+        },
+        {
+          id: 'sessao-43',
+          title: '43. Atrocidade',
+          date: '10/12/2026',
+          logText: fullgor_43
         },
       ]
     }
