@@ -47,6 +47,7 @@ import fullgor_40 from './fullgor-dos-deuses/40.txt?raw';
 import fullgor_41 from './fullgor-dos-deuses/41.txt?raw';
 import fullgor_42 from './fullgor-dos-deuses/42.txt?raw';
 import fullgor_43 from './fullgor-dos-deuses/43.txt?raw';
+import fullgor_44 from './fullgor-dos-deuses/44.txt?raw';
 
 import mapDeheon from './map/deheon.jpg';
 import mapBase from './map/base.png';
@@ -491,6 +492,12 @@ export const campaignData = {
           title: '43. Atrocidade',
           date: '10/12/2026',
           logText: fullgor_43
+        },
+        {
+          id: 'sessao-44',
+          title: '44. Madres',
+          date: '17/12/2026',
+          logText: fullgor_44
         },
       ]
     }
