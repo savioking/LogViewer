@@ -3097,3 +3097,213 @@ body {
   animation: deepLinkPulse 2s ease-out;
   border-color: var(--text-accent);
 }
+
+/* Arc Summary Button & Modal (Dashboard) */
+.arc-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.arc-card-title {
+  font-family: var(--font-title);
+  color: var(--text-accent);
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.arc-summary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-secondary);
+  background: var(--bg-app);
+  color: var(--text-accent);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.arc-summary-btn:hover {
+  border-color: var(--text-accent);
+  background: rgba(212, 175, 55, 0.14);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+.arc-summary-btn:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 2px;
+}
+
+.theme-parchment .arc-summary-btn:hover {
+  background: rgba(92, 74, 60, 0.12);
+}
+
+@keyframes arcModalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes arcModalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.arc-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+  animation: arcModalFadeIn 0.2s ease-out;
+}
+
+.arc-modal {
+  width: 100%;
+  max-width: 680px;
+  max-height: 85vh;
+  background: var(--bg-card);
+  border: 2px solid var(--border-primary);
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), var(--shadow-glow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: arcModalSlideUp 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+}
+
+.arc-modal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--text-accent), transparent);
+}
+
+.arc-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px 18px;
+  border-bottom: 1px solid var(--border-secondary);
+}
+
+.arc-modal-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.arc-modal-badge {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+}
+
+.arc-modal-title {
+  font-family: var(--font-title);
+  color: var(--text-accent);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.arc-modal-close-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font-size: 1.6rem;
+  line-height: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.arc-modal-close-btn:hover {
+  color: var(--text-combat);
+  border-color: var(--border-secondary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.arc-modal-body {
+  padding: 24px 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.arc-modal-paragraph {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--text-primary);
+  margin: 0;
+  text-align: justify;
+}
+
+.arc-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 28px 20px;
+  border-top: 1px solid var(--border-secondary);
+}
+
+.theme-parchment .arc-modal-overlay {
+  background: rgba(43, 34, 26, 0.58);
+}
+
+.theme-parchment .arc-modal {
+  border-color: var(--text-accent);
+  box-shadow: 0 20px 50px rgba(43, 34, 26, 0.45);
+}
+
+@media (max-width: 600px) {
+  .arc-modal-header,
+  .arc-modal-body,
+  .arc-modal-footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .arc-modal-title {
+    font-size: 1.25rem;
+  }
+
+  .arc-modal-paragraph {
+    font-size: 0.96rem;
+    text-align: left;
+  }
+}

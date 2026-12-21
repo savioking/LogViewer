@@ -109,7 +109,7 @@ export const campaignData = {
           text: 'Ao testemunhar as tendências torturadoras contra os puristas derrotados em Izmorra, Kaelen lembrou-se de quando ele próprio foi torturado. Na ocasião, um homem de cabelos brancos impediu a tortura de continuar, um dos seus próprios captores.'
         }
       ]
-      
+
     },
     {
       id: 'lukian',
@@ -173,7 +173,7 @@ export const campaignData = {
       level: 4,
       deity: 'Panteão',
       attributes: { FOR: 3, DES: -1, CON: 3, INT: -1, SAB: 4, CAR: 1 },
-      skills: ['Falar com Espíritos','Controlar Plantas'],
+      skills: ['Falar com Espíritos', 'Controlar Plantas'],
       description: 'Um construto biológico composto de tecidos corporais costurados, Grakk surgiu de Arton e vive por ela. Tem meses de vida, e ainda está aprendendo o que isso significa, mas brande poderes druídicos instintivos enquanto protege os vivos a todo custo.',
       mount: {
         name: 'Haelga',
@@ -201,6 +201,11 @@ export const campaignData = {
       id: 'arco-1',
       title: 'Arco I: A Cripta de Keen',
       description: 'O grupo investiga uma antiga cripta, reza a lenda, que foi o último descanso do falecido deus da guerra.',
+      summary: [
+        'Após sofrerem uma emboscada de mortos-vivos nas profundezas da Cripta de Keen, nos arredores de Gorendill, Lukian, Valkar (acompanhado do unicórnio Aron) e o recém-integrado golem de carne Grakk recuaram até o acampamento bárbaro destruído ao lado da sobrevivente Haelga e do contratante anão Thalgrim. Na manhã seguinte, com o desaparecimento inexplicado do companheiro Atem durante a madrugada, uniram-se à expedição dois viajantes recém-chegados: Kaelen, um conjurador amnésico portador de um mapa com o símbolo de Keen, e Asfrig, uma clériga de Beluhga vinda das Uivantes. Motivados a resgatar uma caravana feita refém pelos bárbaros locais, os aventureiros retornaram à cripta e cumpriram as quatro provações de um portal rúnico — promessa e sangue, perda divina, prece ao deus caído e sacrifício de uma arma — para alcançar o salão principal.',
+        'Lá dentro, encontraram o desfecho de um ritual profano: o guarda Tim Cutter fora degolado diante de um ser alado enquanto o líder bárbaro era apunhalado pelos reféns. Mesmo após Lukian interromper o fluxo de sangue e Grakk implorar pela vida do bárbaro ferido, a energia corrompida despertou a Lança Selada, o antigo anjo protetor de Keen. Em meio à batalha, tentativas de resgatar a consciência do celestial revelaram apenas visões de tirania e unidade perversa. Diante da ameaça irresistível, Thalgrim abandonou seu disfarce e revelou-se clérigo de Mestre Arsenal, conjurando apoio divino. Após um combate intenso contra a forma metálica do protetor, Valkar desferiu o golpe final; grato pelo fim digno, o anjo implodiu deixando sua lança e um fragmento escuro com veias douradas, recolhido por Kaelen.',
+        'De volta à superfície, os comerciantes salvos agradeceram aos heróis, e Igor Dubois entregou a Lukian um brasão idêntico ao de sua família obtido com um homem de chifres em Arvendhal. Logo depois, o próprio Mestre Arsenal surgiu no acampamento, remodelou a forma de Grakk e revelou o verdadeiro perigo: o Fullgor, uma infecção divina de outro mundo que corrompe deuses contra seus fiéis. Proclamando o grupo seus campeões, Arsenal os enviou até a cidade mineradora em ruínas de Arvendhal para recuperar uma alabarda roubada, a Promessa das Cinzas. Com a partida de Asfrig e a permanência temporária de Thalgrim, os aventureiros seguiram viagem com Haelga até Arvendhal, onde recrutaram a violinista osteon Adela Emyrsanis junto ao chafariz central.'
+      ],
       sessions: [
         {
           id: 'sessao-1',
@@ -244,6 +249,11 @@ export const campaignData = {
       id: 'arco-2',
       title: 'Arco II: Promessa de Cinzas',
       description: 'Agora recrutados por Mestre Arsenal, o grupo viaja para Arvendhal em busca de um artefato roubado.',
+      summary: [
+        'Em Arvendhal — cidade decadente erguida com arenito dourado capaz de reter auras mágicas —, os campeões de Arsenal, agora reforçados por Adela Emyrsanis, seguiram o rastro residual da Promessa das Cinzas até o fazendeiro osteon Yorgo. Em troca de informações, capturaram vivo um lagarto perseguidor que atacava os porcos do local e descobriram que, cinco anos antes, um bando de aventureiros carregando a alabarda desaparecera nas antigas minas. Na entrada selada dos túneis, o grupo reativou brevemente um golem escavador colossal para liberar a passagem e resgatou de seu núcleo o pequeno elemental de fogo e eletricidade Atchim, que passou a acompanhar Adela.',
+        'Adentrando as galerias subterrâneas infestadas de slarks, os heróis encontraram um calabouço improvisado e libertaram Miriane de Hongari, uma clériga hynne de Thyatis sobrevivente da expedição anterior. Ela revelou que Harok tombara em um abismo e que os demais companheiros — Thaya, Silva e Luin, irmão mais novo de Lukian — haviam se perdido na escuridão. Ao guiá-los até o fundo de um fosso tomado por slarks corrompidos pelo Fullgor, porém, Miriane sumiu nos túneis estreitos. O rastro levou a uma câmara viva onde um portal de ossos e luz dourada, alimentado pelos corpos de Thaya e Silva, alcançava a alabarda flutuante; ali, Miriane revelou sua traição, pregando que o Fullgor seria a verdadeira face do renascimento de Thyatis.',
+        'Durante o confronto desesperado, Kaelen descobriu um cristal vermelho de estase e chamou Lukian, que ao tocá-lo libertou seu irmão Luin com vida. Enquanto o grupo fechava o portal e neutralizava a clériga traidora, uma manifestação incompleta do Fullgor — o Avatar da Promessa — caiu na câmara empunhando a alabarda. Somente quando Grakk, guiado por uma visão misteriosa, conseguiu desarmá-la foi possível estilhaçar a entidade e purificar a Promessa das Cinzas. Descobrindo que o próprio Fullgor alimentava os milagres de uma Miriane tomada pelo desespero após a morte de Harok, Valkar presidiu seu julgamento em nome de Khalmyr e decidiu poupá-la, sentenciando-a a viver sob custódia para responder por seus crimes e buscar cura.'
+      ],
       sessions: [
         {
           id: 'sessao-7',
@@ -341,6 +351,11 @@ export const campaignData = {
       id: 'arco-3',
       title: 'Arco III: Glória à Humanidade',
       description: 'A cidade de Izmorra, famosa por sua joalheria sagrada, ficou silenciosa. É preciso investigar o que cessou as comunicações.',
+      summary: [
+        'Após retornarem a Arvendhal, Thalgrim reconheceu o grupo oficialmente como campeões de Arsenal e confiou a guarda da Promessa das Cinzas e de Miriane à bárbara Haelga na fazenda de Yorgo. Durante um mês de pausa, Lukian pesquisou a natureza mental e teológica do Fullgor, Grakk encontrou uma tartaruga gigante coberta por um bosque que se tornou companheira e base móvel do grupo, Adela aprofundou sua arte musical e Kaelen investigou seu passado perdido — descobrindo pertencer à linhagem Astan, descender da dragoa Shirsyll e ter um irmão chamado Kalitas. Ao final do interlúdio, Thalgrim convocou os aventureiros para investigar Izmorra, cidade de artesãos anões e medusas que cortara toda comunicação após o desaparecimento dos Irmãos Elias e Torres.',
+        'Aproximando-se da fortaleza encravada nas montanhas, os heróis enfrentaram demônios invocados nos portões e encontraram uma população silenciosa, desarmada e tomada pelo medo. À noite, uma célula da seita purista Pureza Divina — que unia o culto a Valkaria e Arsenal sob símbolos profanos — atacou o grupo simultaneamente no estábulo e na estalagem incendiada. Com o auxílio inesperado da caçadora medusa Velmira, que portava no peito uma Gema da Purificação explosiva desativada por Lukian e Atchim, e pelos interrogatórios de um espião capturado (momento que despertou em Kaelen uma dolorosa memória de tortura), descobriu-se que o Frade Kallhast escravizara a cidade e preparava um ritual para o Fullgor no antigo templo anão do topo da montanha.',
+        'Guiados por Velmira até as ruínas no Morro do Cachorro, Kaelen e Adela infiltraram-se disfarçados entre os puristas e, com o apoio do guarda anão Herzog, libertaram dezenas de reféns acorrentados diante de uma efígie híbrida de Valkaria e Arsenal. Embora o ataque conjunto tenha frustrado a maior parte dos sacrifícios, as mortes na batalha — culminando com o próprio Kallhast — completaram o ritual e despertaram o Ídolo Fullgori, que arrasou o templo em uma explosão branco-dourada. Coordenando gelo, eletricidade e investidas divinas, o grupo estilhaçou o colosso e libertou Izmorra, que honrou o sacrifício do Irmão Torres e elegeu Velmira como líder interina. Ao partir, Adela recusou um convite de sua antiga mentora, a golem Selisse, preferindo seguir ao lado dos amigos enquanto Thalgrim se juntava ao grupo sobre a tartaruga gigante.'
+      ],
       sessions: [
         {
           id: 'entre-aventuras-1',
@@ -456,6 +471,10 @@ export const campaignData = {
       id: 'arco-4',
       title: 'Arco IV: ???',
       description: 'Thalgrim previu um grande perigo acometendo a cidade de Flor-de-Luna. Os campeões de Arsenal tentarão evitar o desastre na cidade natal de Valkar.',
+      summary: [
+        'De volta a Arvendhal, o grupo aproveitou semanas de relativa calma para erguer um calabouço, um gabinete arcano e um oratório no dorso da tartaruga gigante, transferindo Miriane para lá depois que Kaelen a convenceu a desistir de tentar morrer para renascer e aceitar ajuda. Valkar enviou por um carteiro goblin uma carta de alerta à sua família em Flor-de-Luna, enquanto Lukian e Luin partiram brevemente até a capital de Deheon em busca de pistas sobre as irmãs desaparecidas, Jasmin e Mirin — descobrindo que o tio Vortigan criava os irmãos menores em Valkaria como se os mais velhos fossem traidores. A trégua acabou quando Thalgrim recebeu uma visão de Arsenal: o Fullgor ameaçava o festival de Lena em Flor-de-Luna, cidade natal de Valkar.',
+        'Na viagem apressada, os heróis encontraram o carteiro goblin nos arredores da cidade, convertido pelo Fullgor em um híbrido vegetal enraizado sob uma ilusão serena. Já em Flor-de-Luna, durante os preparativos do festival da colheita, Valkar reencontrou brevemente sua irmã Alina antes de o sino anunciar a descida da Emissária angelical de Lena. Enquanto Valkar mandava Alina proteger os pais, Lukian perfurou a ilusão e revelou a verdade sob as asas de vidro: vinhas espinhentas, ouro e podridão. Desmascarada, a criatura espalhou um pólen doce que enraizou vários moradores na praça até ser destruída em um combate feroz por todo o grupo, dissipando-se sob o aviso: "O Fullgor... nascerá... do esquecido".',
+      ],
       sessions: [
         {
           id: 'entre-aventuras-2',
