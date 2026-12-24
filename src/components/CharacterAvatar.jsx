@@ -4,6 +4,7 @@ import KaelenSVG from '../assets/Kaelen.svg';
 import AdelaSVG from '../assets/Adela.svg';
 import LukianSVG from '../assets/Lukian.svg';
 import GrakkSVG from '../assets/Grakk.svg';
+import LithoSVG from '../assets/Litho.svg';
 
 
 export default function CharacterAvatar({ id, size = 100 }) {
@@ -11,6 +12,10 @@ export default function CharacterAvatar({ id, size = 100 }) {
 
   const renderSvgContent = () => {
     switch (normalizedId) {
+      case 'litho':
+        return (
+          <img src={LithoSVG} alt="Litho" className="avatar-svg-placeholder" />
+        );
       case 'valkar':
         return (
           // Get SVG from assets/Valkar.svg

@@ -48,6 +48,7 @@ import fullgor_41 from './fullgor-dos-deuses/41.txt?raw';
 import fullgor_42 from './fullgor-dos-deuses/42.txt?raw';
 import fullgor_43 from './fullgor-dos-deuses/43.txt?raw';
 import fullgor_44 from './fullgor-dos-deuses/44.txt?raw';
+import fullgor_45 from './fullgor-dos-deuses/45.txt?raw';
 
 import mapDeheon from './map/deheon.jpg';
 import mapBase from './map/base.png';
@@ -194,7 +195,30 @@ export const campaignData = {
           text: 'Enquanto seus companheiros participavam do julgamento de Miriane, corrompida pelo Fullgor, Grakk se viu conversando com uma ave oportuna. Após uma decisão favorável à vida de Miriane, o pássaro revela que ensinou a Grakk tempos atrás um conceito: A Esperança.'
         }
       ]
-    }
+    },
+    {
+      id: 'litho',
+      icon: '🔱',
+      name: 'Litho',
+      race: 'Duende (planta)',
+      class: 'Clérigo',
+      level: 4,
+      deity: 'Oceano',
+      attributes: { FOR: 1, DES: -1, CON: 4, INT: -1, SAB: 5, CAR: -1 },
+      skills: [],
+      description: 'Litho é uma criatura de origens misteriosas, mas com uma fervorosa dedicação ao mar. Nascido na costa de Khubar, ele ouviu das conchas por onde passava uma missão, e se aventurou em terra em busca de respostas.',
+      story: [
+        {
+          title: 'O Atol',
+          text: 'Litho surgiu no Atol das Rocas em Khubar. Ele demorou a se conhecer e perceber. Um coral vivo, sem identidade, mas prestes a criar uma. Litho conviveu com as comunidades locais que o consideravam um ser místico, e o apelidavam de O Vigia.'
+        },
+        {
+          title: 'Chamado das Conchas',
+          text: 'Era através das conchas que Litho ouvia o mar e o que ele tinha a lhe dizer. Certa vez, sentiu a voz das conchas diminuindo, e percebeu que não deveria ficar no arquipélago para sempre. Partiu em um navio para o continente, e seguiu o chamado até encontrar Selisse, a golem de Arsenal, que o testou e convidou a se juntar à causa do deus.'
+        },
+      ]
+
+    },
   ],
   arcs: [
     {
@@ -517,6 +541,12 @@ export const campaignData = {
           title: '44. Madres',
           date: '17/12/2026',
           logText: fullgor_44
+        },
+        {
+          id: 'sessao-45',
+          title: '45. Duende',
+          date: '23/12/2026',
+          logText: fullgor_45
         },
       ]
     }
