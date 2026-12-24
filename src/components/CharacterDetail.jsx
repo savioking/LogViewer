@@ -50,7 +50,7 @@ export default function CharacterDetail({ charId, campaign, onBack }) {
             </div>
             {char.deity && (
               <div style={{ fontSize: '0.8rem', color: 'var(--text-accent)', marginTop: '4px', fontWeight: 'bold' }}>
-                Devoto {char.deity == 'Panteão' ? 'do ' : 'de '} {char.deity}
+                Devoto {char.deity == 'Panteão' || char.deity == 'Oceano' ? 'do ' : 'de '} {char.deity}
               </div>
             )}
           </div>

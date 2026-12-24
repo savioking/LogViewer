@@ -200,7 +200,7 @@ export const campaignData = {
       id: 'litho',
       icon: '🔱',
       name: 'Litho',
-      race: 'Duende (planta)',
+      race: 'Duende (Planta)',
       class: 'Clérigo',
       level: 4,
       deity: 'Oceano',
